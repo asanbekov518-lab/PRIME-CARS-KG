@@ -1,0 +1,526 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+
+/* ============================================================
+   KOREA AUTO EXPORT — Premium CSS Enhancements
+   Paste inside <style> or as separate <link> before </head>
+   ============================================================ */
+
+
+/* ============================================================
+   0. LOADING SCREEN
+   ============================================================ */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+#loader.loader-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.loader-icon {
+  font-size: 72px !important;
+  color: #FF0000;
+  animation: loaderGlow 1s ease-in-out infinite alternate;
+  display: block;
+}
+@keyframes loaderGlow {
+  from { text-shadow: 0 0 20px rgba(255,0,0,0.4); }
+  to   { text-shadow: 0 0 60px rgba(255,0,0,0.9), 0 0 100px rgba(255,0,0,0.5); }
+}
+.loader-brand {
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  opacity: 0.9;
+}
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #FF0000;
+  animation: loaderBar 1.8s ease forwards;
+  box-shadow: 0 0 12px #FF0000;
+}
+@keyframes loaderBar {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+
+
+/* ============================================================
+   1. SCROLL REVEAL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ============================================================
+   2. STATS SECTION
+   ============================================================ */
+.stat-number {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(135deg, #FF0000, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-item {
+  padding: 24px 8px;
+  position: relative;
+}
+.stat-item::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: rgba(255,255,255,0.08);
+}
+.stat-item:last-child::after { display: none; }
+
+
+/* ============================================================
+   3. CATALOG MODAL
+   ============================================================ */
+#car-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+#car-modal.modal-open {
+  pointer-events: all;
+  opacity: 1;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+}
+.modal-container {
+  position: relative;
+  width: min(92vw, 760px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #111111;
+  border: 1px solid rgba(255,255,255,0.1);
+  transform: translateY(32px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-width: thin;
+  scrollbar-color: #FF0000 #111;
+}
+#car-modal.modal-open .modal-container {
+  transform: translateY(0) scale(1);
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.modal-close:hover { background: #FF0000; }
+
+.modal-img-wrap {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+.modal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.modal-img-wrap:hover img { transform: scale(1.04); }
+.modal-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #FF0000;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  box-shadow: 0 0 16px rgba(255,0,0,0.5);
+}
+
+.modal-body {
+  padding: 28px 32px 32px;
+}
+.modal-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.modal-year {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #FF0000;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.modal-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.modal-price {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #FF0000;
+  white-space: nowrap;
+  padding-top: 18px;
+}
+
+.modal-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1A1A1A;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: border-color 0.2s;
+}
+.spec-item:hover { border-color: rgba(255,0,0,0.3); }
+.spec-icon {
+  font-size: 18px !important;
+  color: #FF0000;
+  flex-shrink: 0;
+}
+.spec-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.06em;
+  flex: 1;
+}
+.spec-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+.modal-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  background: #FF0000;
+  color: #fff;
+  padding: 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+.modal-wa-btn:hover {
+  background: #ff1a1a;
+  box-shadow: 0 0 40px rgba(255,0,0,0.6);
+  transform: scale(1.01);
+}
+
+
+/* ============================================================
+   4. FORM VALIDATION
+   ============================================================ */
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+}
+.input-error {
+  border-bottom-color: #FF0000 !important;
+  animation: inputShake 0.4s ease;
+}
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,0,0,0.08);
+  border: 1px solid rgba(255,0,0,0.3);
+  padding: 16px 20px;
+  margin-top: 16px;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  animation: fadeSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 24px rgba(255,0,0,0.15);
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============================================================
+   5. RIPPLE EFFECT
+   ============================================================ */
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transform: scale(0);
+  animation: ripple 0.65s linear;
+  pointer-events: none;
+}
+@keyframes ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+
+/* ============================================================
+   6. NAVBAR ACTIVE STATE
+   ============================================================ */
+nav a.nav-active {
+  color: #FF0000 !important;
+  position: relative;
+}
+nav a.nav-active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #FF0000;
+  box-shadow: 0 0 8px rgba(255,0,0,0.7);
+}
+
+
+/* ============================================================
+   7. MOBILE MENU
+   ============================================================ */
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 60;
+}
+@media (max-width: 768px) {
+  .burger-btn { display: flex; }
+}
+.burger-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+.burger-active .burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burger-active .burger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.burger-active .burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: min(320px, 85vw);
+  height: 100vh;
+  background: #0a0a0a;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  z-index: 9999;
+  transition: right 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(20px);
+  overflow-y: auto;
+}
+.mobile-drawer.drawer-open { right: 0; }
+
+.mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 100px 32px 40px;
+  gap: 16px;
+}
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.mobile-nav a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.mobile-nav a:hover {
+  color: #FF0000;
+  padding-left: 8px;
+}
+.mobile-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FF0000;
+  color: #fff;
+  padding: 16px;
+  margin-top: auto;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.mobile-wa-btn:hover {
+  background: #cc0000;
+  box-shadow: 0 0 30px rgba(255,0,0,0.5);
+}
+
+.mobile-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 9998;
+  backdrop-filter: blur(2px);
+}
+.mobile-backdrop.backdrop-show { display: block; }
+
+
+/* ============================================================
+   8. MOUSE LIGHT EFFECT
+   ============================================================ */
+.mouse-light {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 0, 0, 0.06) 0%,
+    rgba(255, 0, 0, 0.02) 40%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+
+/* ============================================================
+   9. SCROLLBAR PREMIUM STYLING
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb {
+  background: #FF0000;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: #cc0000; }
+
+
+/* ============================================================
+   10. PREMIUM GLOW ON PROCESS STEPS HOVER
+   ============================================================ */
+#process .flex-col.items-center:hover .w-16 {
+  box-shadow: 0 0 28px rgba(255, 0, 0, 0.5);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Catalog card image containers */
+#catalog .card-hover .overflow-hidden {
+  overflow: hidden;
+}
